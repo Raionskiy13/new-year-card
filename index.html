@@ -3,63 +3,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>С Новым годом!</title>
+<title>С Новым годом! — Зимняя открытка</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#081324;color:#fff;font-family:Georgia,serif;overflow:hidden}
-.card{position:relative;width:min(760px,94vw);height:min(820px,94vh);min-height:380px;overflow:hidden;border:1px solid #ffffff30;border-radius:28px;background:radial-gradient(ellipse at 50% 65%,#20585e,#102b40 48%,#0b142d 85%);box-shadow:0 20px 70px #0008;display:flex;flex-direction:column;align-items:center;justify-content:center}
-h1{position:relative;z-index:2;margin:0;text-align:center;font-size:clamp(34px,7vw,72px);font-weight:normal;color:#ffe4a0;text-shadow:0 0 24px #ffbc5466}
-p{position:relative;z-index:2;margin:8px 12px;color:#d4e9f4;text-align:center;font:clamp(13px,2.4vw,20px) system-ui,sans-serif}
-.tree{width:min(68%,390px);height:65%;overflow:visible;z-index:1}
-.lamp{animation:glow 1.8s ease-in-out infinite alternate;filter:drop-shadow(0 0 5px currentColor)}
-@keyframes glow{from{opacity:.55}to{opacity:1;filter:drop-shadow(0 0 9px currentColor)}}
-.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.flake{position:absolute;top:-15px;color:#e3f5ff;animation:fall linear infinite}
-@keyframes fall{to{transform:translate(35px,90vh);opacity:.2}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#080f23;color:#f5f5ff;font-family:system-ui,sans-serif}
+.page{min-height:100vh;display:grid;place-items:center;padding:clamp(12px,3vw,40px)}
+.card{position:relative;isolation:isolate;width:min(1100px,100%);overflow:hidden;border:1px solid #ffffff26;border-radius:32px;background:radial-gradient(ellipse at 68% 58%,#20576a 0%,#15304c 42%,#0a142e 80%);box-shadow:0 24px 80px #0007}
+.sky,.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.star{position:absolute;border-radius:50%;background:#fff4ce;box-shadow:0 0 7px #cceeff;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+.layout{display:grid;grid-template-columns: .9fr 1.1fr;align-items:center;min-height:570px;padding:clamp(24px,5vw,70px);gap:10px}
+.copy{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#ffe0a0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;border:1px solid #ffd78c50;background:#e6b75813;border-radius:50px;padding:8px 14px}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(42px,6.8vw,88px);line-height:1.04;letter-spacing:-.045em;color:#ffe3a2;text-shadow:0 0 30px #ffc75855;margin:22px 0 16px}
+.intro{color:#d5e7f6;font-size:clamp(16px,1.8vw,21px);line-height:1.65;max-width:440px;margin:0 0 22px}
+.wish{min-height:74px;padding:14px 18px;border-left:3px solid #ffd278;background:#ffffff0b;border-radius:0 14px 14px 0;color:#ffe9bb;font:italic 18px/1.5 Georgia,serif}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+button{font:600 14px system-ui,sans-serif;border:1px solid #ffffff35;background:#ffffff10;color:#edf6ff;border-radius:999px;padding:11px 16px;cursor:pointer;transition:background .2s,transform .2s}
+button:hover{background:#ffffff25;transform:translateY(-2px)}
+button:focus-visible{outline:3px solid #ffe3a2;outline-offset:3px}
+button.primary{background:#ffda8b;color:#30220d;border-color:#ffda8b}
+.scene{width:100%;height:auto;overflow:visible;align-self:end;filter:drop-shadow(0 10px 20px #0002)}
+.lights{animation:glow 1.4s ease-in-out infinite alternate}
+.lights.second{animation-delay:-.8s}
+@keyframes glow{from{opacity:.55}to{opacity:1;filter:drop-shadow(0 0 7px #ffdf91)}}
+.flake{position:absolute;top:-20px;color:#dff5ff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,750px);opacity:.2}}
+.no-snow .snow{display:none}
+.no-lights .lights{animation:none;opacity:.32;filter:none}
+footer{padding:14px 24px;text-align:center;border-top:1px solid #ffffff1a;color:#a9c5db;font-size:12px;letter-spacing:.1em;background:#07112455}
+@media(max-width:740px){.layout{grid-template-columns:1fr;min-height:auto;padding:28px 22px 8px;gap:4px}.copy{text-align:center}.intro{margin:0 auto 16px}.controls{justify-content:center}.scene{max-width:440px;margin:auto}.wish{font-size:16px;min-height:0}h1{margin:16px 0 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="card">
-<div class="snow" aria-hidden="true"></div>
-<h1>С Новым годом!</h1>
-<p>Пусть сбудутся все мечты ✨</p>
-<svg class="tree" viewBox="0 0 340 430" role="img" aria-label="Новогодняя ёлка с гирляндами">
+<div class="page">
+<main class="card" id="card">
+<div class="sky" id="sky" aria-hidden="true"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="layout">
+<section class="copy">
+<div class="eyebrow">✦ &nbsp; Зимняя открытка</div>
+<h1>С Новым<br>годом!</h1>
+<p class="intro">Пусть новый год принесёт радость, тёплые встречи и исполнение самых заветных мечт.</p>
+<div class="wish" id="wish" aria-live="polite">«Пусть каждый день сияет, как огни на ёлке!»</div>
+<div class="controls">
+<button class="primary" id="next">✨ Новое пожелание</button>
+<button id="snowButton" aria-pressed="true">❄ Снег: вкл.</button>
+<button id="lightButton" aria-pressed="true">💡 Огоньки: вкл.</button>
+</div>
+</section>
+<svg class="scene" viewBox="0 0 510 510" role="img" aria-label="Зимний пейзаж с украшенной ёлкой, подарками и снеговиком">
 <defs>
-<linearGradient id="fir" x2=".8" y2="1"><stop stop-color="#46b887"/><stop offset="1" stop-color="#08704d"/></linearGradient>
-<radialGradient id="star"><stop stop-color="#fff5c3"/><stop offset="1" stop-color="#ffc24d"/></radialGradient>
+<linearGradient id="fir" x2=".8" y2="1"><stop stop-color="#48c395"/><stop offset="1" stop-color="#087352"/></linearGradient>
+<linearGradient id="snowFill" x2="0" y2="1"><stop stop-color="#f2fbff"/><stop offset="1" stop-color="#91c5df"/></linearGradient>
+<radialGradient id="moon"><stop stop-color="#fff5c3"/><stop offset="1" stop-color="#f5d485"/></radialGradient>
+<radialGradient id="halo"><stop stop-color="#ffdf92" stop-opacity=".38"/><stop offset="1" stop-color="#ffdf92" stop-opacity="0"/></radialGradient>
+<linearGradient id="ball" x2=".8" y2="1"><stop stop-color="#ff9cac"/><stop offset="1" stop-color="#ba315c"/></linearGradient>
+<g id="smallFir"><path d="M0 -65 L-18 -32 H-10 L-27 -9 H-17 L-33 10 Q0 18 33 10 L17 -9 H27 L10 -32 H18Z" fill="#326c70"/><path d="M0 -65 L-13 -40 Q0 -34 13 -40Z M-17 -21 Q0 -14 17 -21 L23 -12 Q0 -4 -23 -12Z" fill="#acd6e0"/></g>
+<g id="orn"><path d="M0 -12 V-8" stroke="#ffe0a0" stroke-width="2"/><rect x="-4" y="-9" width="8" height="5" rx="2" fill="#f3ce78"/><circle r="9" fill="url(#ball)"/><circle cx="-3" cy="-3" r="2.5" fill="#ffe1df" opacity=".8"/></g>
 </defs>
-<ellipse cx="170" cy="404" rx="157" ry="17" fill="#d9f3ff" opacity=".8"/>
-<rect x="155" y="350" width="30" height="48" rx="5" fill="#70452b"/>
-<g fill="url(#fir)" stroke="#64cf9d" stroke-width="1.2" stroke-linejoin="round">
-<path d="M170 195 L300 355 Q267 350 248 366 L228 358 199 373 170 361 140 374 111 359 87 368 Q62 350 40 355Z"/>
-<path d="M170 125 L269 280 Q244 277 224 292 L200 283 170 300 142 284 117 295 91 281 68 285Z"/>
-<path d="M170 55 L234 200 209 194 190 208 170 198 148 210 125 198 106 204Z"/>
+<circle cx="414" cy="75" r="60" fill="url(#halo)"/>
+<circle cx="414" cy="75" r="28" fill="url(#moon)"/>
+<circle cx="405" cy="68" r="5" fill="#e1bd76" opacity=".5"/><circle cx="423" cy="82" r="7" fill="#e1bd76" opacity=".4"/>
+<path d="M0 354 L70 276 115 320 177 249 250 338 320 266 394 321 457 260 510 318 V420 H0Z" fill="#284c66"/>
+<path d="M0 354 L70 276 115 320 177 249 250 338 320 266 394 321 457 260 510 318 L510 338 457 286 420 324 394 337 320 290 277 341 250 352 177 272 143 315 115 333 70 296 25 350Z" fill="#8db7ce" opacity=".8"/>
+<use href="#smallFir" transform="translate(36 363) scale(.8)"/><use href="#smallFir" transform="translate(80 370) scale(.6)"/><use href="#smallFir" transform="translate(468 365) scale(.9)"/><use href="#smallFir" transform="translate(505 378) scale(.6)"/>
+<path d="M0 387 Q80 357 159 386 T320 383 T510 370 V510 H0Z" fill="#84b4ce"/>
+<path d="M0 408 Q90 371 197 406 T389 397 T510 393 V510 H0Z" fill="url(#snowFill)"/>
+<ellipse cx="249" cy="430" rx="163" ry="20" fill="#4a839f" opacity=".35"/>
+<rect x="235" y="365" width="29" height="62" rx="5" fill="#784c32"/>
+<g fill="url(#fir)" stroke="#62cda0" stroke-width="1.5" stroke-linejoin="round">
+<path d="M250 203 L395 373 Q360 366 341 384 L315 374 289 392 250 379 214 394 185 377 161 388 Q130 372 105 376Z"/>
+<path d="M250 141 L352 294 Q328 288 307 307 L285 297 250 317 217 299 188 311 159 298 143 303Z"/>
+<path d="M250 85 L311 211 289 207 270 220 250 210 226 222 205 210 188 215Z"/>
 </g>
-<g fill="none" stroke="#f8d582" stroke-width="3" stroke-linecap="round">
-<path d="M133 143 Q170 170 212 151"/>
-<path d="M103 230 Q164 264 244 236"/>
-<path d="M68 312 Q153 351 274 317"/>
+<g fill="#c6efdc" opacity=".85">
+<path d="M250 86 L277 142 Q264 136 255 144 L244 137 226 147Z"/>
+<path d="M190 213 Q210 208 225 214 L239 210 Q227 226 209 218Z"/>
+<path d="M281 210 Q297 204 311 211 L290 219Z"/>
+<path d="M144 301 Q167 291 189 300 L206 297 Q192 311 172 306Z"/>
+<path d="M309 298 Q332 286 352 294 L329 304Z"/>
+<path d="M105 376 Q126 368 148 373 L163 379 Q139 376 125 384Z"/>
+<path d="M340 376 Q368 364 395 373 L377 382Z"/>
 </g>
-<g class="lamp">
-<g fill="#ffd46a" color="#ffd46a"><circle cx="142" cy="151" r="5"/><circle cx="202" cy="157" r="5"/><circle cx="132" cy="246" r="6"/><circle cx="237" cy="240" r="5"/><circle cx="94" cy="323" r="6"/><circle cx="205" cy="337" r="6"/></g>
-<g fill="#ff647f" color="#ff647f"><circle cx="169" cy="120" r="7"/><circle cx="111" cy="212" r="8"/><circle cx="204" cy="221" r="8"/><circle cx="145" cy="295" r="9"/><circle cx="255" cy="300" r="8"/></g>
-<g fill="#78d8ff" color="#78d8ff"><circle cx="182" cy="162" r="5"/><circle cx="169" cy="254" r="6"/><circle cx="123" cy="332" r="6"/><circle cx="251" cy="327" r="6"/></g>
+<g fill="none" stroke="#f8d582" stroke-width="3.5" stroke-linecap="round">
+<path d="M216 157 Q247 180 287 164"/><path d="M185 236 Q244 272 322 239"/><path d="M150 327 Q235 370 357 326"/>
 </g>
-<path d="M170 9 L177 26 196 28 182 41 186 60 170 50 153 60 157 41 144 28 163 26Z" fill="url(#star)" stroke="#ffe8a0" stroke-width="2" style="filter:drop-shadow(0 0 12px #ffd36b)"/>
+<g class="lights">
+<g fill="#ffd46a"><circle cx="222" cy="162" r="5"/><circle cx="275" cy="169" r="5"/><circle cx="194" cy="242" r="6"/><circle cx="258" cy="258" r="5"/><circle cx="314" cy="244" r="6"/><circle cx="163" cy="333" r="6"/><circle cx="222" cy="353" r="6"/><circle cx="301" cy="345" r="6"/><circle cx="349" cy="330" r="5"/></g>
+<use href="#orn" transform="translate(250 132)"/><use href="#orn" transform="translate(217 198)"/><use href="#orn" transform="translate(282 210)"/><use href="#orn" transform="translate(205 279)"/><use href="#orn" transform="translate(277 295)"/><use href="#orn" transform="translate(184 361)"/><use href="#orn" transform="translate(322 369)"/>
+</g>
+<g class="lights second" fill="#80dfff"><circle cx="247" cy="176" r="5"/><circle cx="242" cy="228" r="6"/><circle cx="296" cy="259" r="5"/><circle cx="234" cy="293" r="6"/><circle cx="256" cy="333" r="6"/><circle cx="143" cy="357" r="5"/><circle cx="282" cy="377" r="6"/></g>
+<circle cx="250" cy="73" r="52" fill="url(#halo)"/>
+<path d="M250 42 L258 61 279 63 263 77 268 98 250 87 231 98 236 77 220 63 241 61Z" fill="#ffd36c" stroke="#fff0b0" stroke-width="2"/>
+<g transform="translate(54 354)">
+<circle cx="22" cy="66" r="29" fill="url(#snowFill)"/><circle cx="22" cy="27" r="20" fill="#edfaff"/>
+<path d="M2 42 Q21 50 42 42 L42 51 Q22 59 2 50Z M30 48 L40 49 45 68 35 70Z" fill="#e64e64"/>
+<path d="M3 19 H42 V14 H36 L34 0 H10 L8 14 H3Z" fill="#23314b"/><path d="M10 10 H35 L36 15 H9Z" fill="#d94b62"/>
+<circle cx="15" cy="25" r="2.5" fill="#25324a"/><circle cx="29" cy="25" r="2.5" fill="#25324a"/>
+<path d="M21 29 L39 33 21 35Z" fill="#f39439"/>
+<circle cx="22" cy="59" r="3" fill="#34445a"/><circle cx="22" cy="70" r="3" fill="#34445a"/>
+<path d="M-1 57 L-18 46 -23 37 M45 56 L60 45 66 40" fill="none" stroke="#795439" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g transform="translate(306 399)">
+<rect x="0" y="10" width="54" height="39" rx="4" fill="#d64d6a"/><rect x="-3" y="6" width="60" height="11" rx="3" fill="#f06c81"/><path d="M23 7 H32 V49 H23Z" fill="#ffda83"/>
+<path d="M27 6 C4 6 9 -10 17 -6 Q25 -4 27 6 C50 6 45 -10 37 -6 Q29 -4 27 6Z" fill="none" stroke="#ffda83" stroke-width="4"/>
+</g>
+<g transform="translate(365 417) rotate(7)">
+<rect width="43" height="31" rx="3" fill="#3c9fbc"/><rect x="-2" y="-3" width="47" height="9" rx="3" fill="#67c9de"/><path d="M18 -3 H25 V31 H18Z" fill="#ffda83"/>
+<path d="M21 -4 C3 -4 7 -16 13 -13 Q20 -10 21 -4 C40 -4 36 -16 30 -13 Q23 -10 21 -4Z" fill="none" stroke="#ffda83" stroke-width="3"/>
+</g>
+<path d="M0 467 Q75 448 151 469 T310 467 T510 452 V510 H0Z" fill="url(#snowFill)"/>
 </svg>
+</div>
+<footer>✦ &nbsp; С теплом и праздничным настроением &nbsp; ✦</footer>
 </main>
+</div>
 <script>
-const snow=document.querySelector('.snow');
-for(let i=0;i<65;i++){
- const f=document.createElement('span');
- f.className='flake';f.textContent='❄';
- f.style.left=Math.random()*100+'%';
- f.style.fontSize=6+Math.random()*13+'px';
- f.style.opacity=.25+Math.random()*.65;
- f.style.animationDuration=5+Math.random()*9+'s';
- f.style.animationDelay=-Math.random()*14+'s';
- snow.appendChild(f);
+const sky=document.getElementById('sky'),snow=document.getElementById('snow'),card=document.getElementById('card');
+for(let i=0;i<95;i++){
+ const s=document.createElement('i');s.className='star';
+ const size=1+Math.random()*2.5;s.style.width=s.style.height=size+'px';
+ s.style.left=Math.random()*100+'%';s.style.top=Math.random()*94+'%';
+ s.style.animationDelay=-Math.random()*4+'s';sky.appendChild(s);
 }
+for(let i=0;i<70;i++){
+ const f=document.createElement('span');f.className='flake';f.textContent=i%3?'•':'❄';
+ f.style.left=Math.random()*100+'%';f.style.fontSize=8+Math.random()*14+'px';
+ f.style.opacity=.3+Math.random()*.6;f.style.animationDuration=6+Math.random()*9+'s';
+ f.style.animationDelay=-Math.random()*15+'s';snow.appendChild(f);
+}
+const wishes=['«Пусть каждый день сияет, как огни на ёлке!»','«Пусть рядом всегда будут друзья и близкие!»','«Пусть мечты находят дорогу к исполнению!»','«Желаю смелых идей, весёлых приключений и удачи!»','«Пусть новый год подарит много поводов для радости!»'];
+let index=0;
+document.getElementById('next').addEventListener('click',()=>{index=(index+1)%wishes.length;document.getElementById('wish').textContent=wishes[index]});
+function toggle(buttonId,className,label){
+ const button=document.getElementById(buttonId);
+ button.addEventListener('click',()=>{
+  const off=card.classList.toggle(className);
+  button.setAttribute('aria-pressed',String(!off));button.textContent=label+': '+(off?'выкл.':'вкл.');
+ });
+}
+toggle('snowButton','no-snow','❄ Снег');toggle('lightButton','no-lights','💡 Огоньки');
 </script>
 </body>
 </html>
